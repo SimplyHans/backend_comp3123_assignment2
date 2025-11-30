@@ -8,6 +8,9 @@ const upload = require('../middleware/upload').single('profile_pic'); // field n
 // All employee endpoints protected by JWT (per recommendation)
 router.get('/employees', auth, empController.listEmployees);
 
+// Search route must come before /employees/:id to avoid route conflict
+router.get('/employees/search', auth, empController.searchEmployees);
+
 router.post('/employees',
   auth,
   upload,
@@ -30,7 +33,5 @@ router.put('/employees/:id',
 );
 
 router.delete('/employees', auth, empController.deleteEmployee); // expects ?eid=xxx
-
-router.get('/employees/search', auth, empController.searchEmployees);
 
 module.exports = router;
